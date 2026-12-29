@@ -81,13 +81,14 @@ During bootstrap or a database outage, functional routes return `503 Service una
 
 ```bash
 npm run lint
+npm run test:unit
 npm run smoke:startup
 ```
 
 ## Known limitations
 
 - This is a capstone prototype, not a hosted production service.
-- Automated coverage is currently limited to startup smoke validation.
+- Automated coverage is currently limited to route authorization and startup smoke validation.
 - API reference documentation and an end-to-end demonstration are still pending.
 
 ## License

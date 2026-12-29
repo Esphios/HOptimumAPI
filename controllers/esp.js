@@ -14,17 +14,17 @@ const authenticate = async (req, res) => {
   const cartao = req.body.cartao;
 
   if (!isNonEmptyString(mac) || !isNonEmptyString(cartao)) {
-    return res.status(400).send({ error: "InformaÃ§Ãµes faltando" });
+    return res.status(400).send({ error: "Informações faltando" });
   }
 
   const quarto = await db.Quarto.findOne({ macAddressEsp: mac }, "-registros");
   if (quarto == null) {
-    return res.status(404).send({ error: "Mac address nÃ£o encontrado no cadastro." });
+    return res.status(404).send({ error: "Mac address não encontrado no cadastro." });
   }
 
   const card = await db.CartaoChave.findOne({ codigo: cartao });
   if (card == null) {
-    return res.status(404).send({ error: "CartÃ£o nÃ£o encontrado." });
+    return res.status(404).send({ error: "Cartão não encontrado." });
   }
 
   const person = await getPeopleESP({ quarto, cartoesChave: card });
@@ -74,7 +74,7 @@ const authenticate = async (req, res) => {
     default:
       return res
         .status(404)
-        .send({ error: "Pessoa nÃ£o encontrada, confira as credenciais" });
+        .send({ error: "Pessoa não encontrada, confira as credenciais" });
   }
 };
 

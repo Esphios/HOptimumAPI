@@ -44,7 +44,7 @@ npm start
 npm test
 ```
 
-`npm test` atualmente sobe `nodemon server.js`; não existe suíte de testes automatizados no repositório.
+`npm test` atualmente sobe `nodemon server.js`; os testes automatizados rodam com `npm run test:unit`.
 
 ## Convenções e Limites
 
