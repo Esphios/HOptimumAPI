@@ -81,13 +81,20 @@ During bootstrap or a database outage, functional routes return `503 Service una
 
 ```bash
 npm run lint
+npm test
 npm run smoke:startup
+```
+
+Integration tests run only when `TEST_MONGODB_URI` is set. They erase that database, so point it to a disposable one:
+
+```bash
+TEST_MONGODB_URI=mongodb://127.0.0.1:27017/hoptimum_test npm test
 ```
 
 ## Known limitations
 
 - This is a capstone prototype, not a hosted production service.
-- Automated coverage is currently limited to startup smoke validation.
+- Automated tests cover route authorization, startup, and the main hotel flows, not every endpoint.
 - API reference documentation and an end-to-end demonstration are still pending.
 
 ## License

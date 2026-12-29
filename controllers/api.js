@@ -56,21 +56,21 @@ const login = async (req, res) => {
   const id = req.body.id;
 
   if (!isNonEmptyString(email) || !isNonEmptyString(senha) || !isNonEmptyString(id)) {
-    return res.status(400).send({ error: "InformaÃ§Ãµes faltando" });
+    return res.status(400).send({ error: "Informações faltando" });
   }
 
   const credentialRecord = await getCredentialRecordByEmail(email);
   if (credentialRecord.type == null || credentialRecord.data == null) {
     return res
       .status(404)
-      .send({ error: "Pessoa nÃ£o encontrada, confira as credenciais" });
+      .send({ error: "Pessoa não encontrada, confira as credenciais" });
   }
 
   const passwordMatches = await verifyPassword(senha, credentialRecord.data.senha);
   if (!passwordMatches) {
     return res
       .status(404)
-      .send({ error: "Pessoa nÃ£o encontrada, confira as credenciais" });
+      .send({ error: "Pessoa não encontrada, confira as credenciais" });
   }
 
   if (!isPasswordHash(credentialRecord.data.senha)) {
@@ -96,7 +96,7 @@ const login = async (req, res) => {
   } else {
     await db.Funcionario.updateOne({ _id: user._id }, { $push: { conexoes: id } });
 
-    if (user?.cargo?.nome === "seguranÃ§a") {
+    if (user?.cargo?.nome === "segurança") {
       const plainUser = JSON.parse(JSON.stringify(user));
       plainUser.relatos = await db.Relato.find({}).populate({
         path: "hospede",
@@ -150,17 +150,17 @@ const garagem = async (req, res) => {
   const status = req.body.status;
 
   if (!isNonEmptyString(placa) || !isNonEmptyString(status)) {
-    return res.status(400).send({ error: "InformaÃ§Ãµes faltando" });
+    return res.status(400).send({ error: "Informações faltando" });
   }
 
   const carro = await db.Carro.findOne({ placa });
   if (carro == null) {
-    return res.status(404).send({ error: "carro nÃ£o cadastrado" });
+    return res.status(404).send({ error: "carro não cadastrado" });
   }
 
   const person = await getPeople({ carros: carro });
   if (person == null || person.data == null) {
-    return res.status(404).send({ error: "dono do carro nÃ£o encontrado" });
+    return res.status(404).send({ error: "dono do carro não encontrado" });
   }
 
   const log = await logCarro({ status, carro });
@@ -180,7 +180,7 @@ const statusServico = async (req, res) => {
   const status = req.body.status;
 
   if (!isValidObjectId(id) || !isNonEmptyString(status)) {
-    return res.status(400).send({ error: "InformaÃ§Ãµes faltando" });
+    return res.status(400).send({ error: "Informações faltando" });
   }
 
   const rs = await db.ReservaServico.findByIdAndUpdate(
@@ -189,7 +189,7 @@ const statusServico = async (req, res) => {
     { new: true }
   );
   if (rs == null) {
-    return res.status(404).send({ error: "ServiÃ§o nÃ£o encontrado" });
+    return res.status(404).send({ error: "Serviço não encontrado" });
   }
 
   const reserva = await getReserva({ _id: rs.reservaId });
@@ -211,7 +211,7 @@ const cadastro = async (req, res) => {
   const carros = req.body.carros;
 
   if (!Array.isArray(carros) && carros != null) {
-    return res.status(400).send({ error: "Lista de carros invÃ¡lida" });
+    return res.status(400).send({ error: "Lista de carros inválida" });
   }
 
   switch (tipo) {
@@ -242,17 +242,17 @@ const cadastro = async (req, res) => {
       ) {
         return res
           .status(400)
-          .send({ error: "InformaÃ§Ãµes faltando, cheque os dados novamente" });
+          .send({ error: "Informações faltando, cheque os dados novamente" });
       }
 
       const cargo = await db.Cargo.findOne({ nome: dados.cargo });
       if (cargo == null) {
-        return res.status(404).send({ error: "Cargo nÃ£o encontrado" });
+        return res.status(404).send({ error: "Cargo não encontrado" });
       }
 
       const carIds = Array.isArray(carros) ? carros : [];
       if (!isOptionalObjectIdArray(carIds)) {
-        return res.status(400).send({ error: "Lista de carros invÃ¡lida" });
+        return res.status(400).send({ error: "Lista de carros inválida" });
       }
 
       const func = await createFuncionario({
@@ -300,12 +300,12 @@ const cadastro = async (req, res) => {
       ) {
         return res
           .status(400)
-          .send({ error: "InformaÃ§Ãµes faltando, cheque os dados novamente" });
+          .send({ error: "Informações faltando, cheque os dados novamente" });
       }
 
       const carPlates = Array.isArray(carros) ? carros : [];
       if (!carPlates.every((placa) => isNonEmptyString(placa))) {
-        return res.status(400).send({ error: "Lista de carros invÃ¡lida" });
+        return res.status(400).send({ error: "Lista de carros inválida" });
       }
 
       const hospede = await createHospede({
@@ -328,7 +328,7 @@ const cadastro = async (req, res) => {
     }
 
     default:
-      return res.status(400).send({ error: "Tipo de cadastro nÃ£o especificado" });
+      return res.status(400).send({ error: "Tipo de cadastro não especificado" });
   }
 };
 
@@ -344,12 +344,12 @@ const addCarro = async (req, res) => {
   if (!Object.values(carro).every(isNonEmptyString)) {
     return res
       .status(400)
-      .send({ error: "InformaÃ§Ãµes faltando, cheque os dados novamente" });
+      .send({ error: "Informações faltando, cheque os dados novamente" });
   }
 
   const existingCar = await db.Carro.findOne({ placa: carro.placa });
   if (existingCar != null) {
-    return res.status(400).send({ error: "Placa jÃ¡ existe no sistema" });
+    return res.status(400).send({ error: "Placa já existe no sistema" });
   }
 
   return res.status(200).send(await createCarro(carro));
@@ -363,7 +363,7 @@ const getCarro = async (req, res) => {
   };
 
   if (!Object.values(carro).some((value) => isNonEmptyString(value))) {
-    return res.status(400).send({ error: "InformaÃ§Ãµes faltando" });
+    return res.status(400).send({ error: "Informações faltando" });
   }
 
   const foundCar = await db.Carro.findOne(
@@ -372,7 +372,7 @@ const getCarro = async (req, res) => {
     )
   );
   if (foundCar == null) {
-    return res.status(404).send({ error: "Carro nÃ£o encontrado" });
+    return res.status(404).send({ error: "Carro não encontrado" });
   }
 
   return res.status(200).send(foundCar);
@@ -383,7 +383,7 @@ const addServico = async (req, res) => {
   const idReserva = req.body.idReserva;
 
   if (!isValidObjectId(idServico) || !isValidObjectId(idReserva)) {
-    return res.status(400).send({ error: "InformaÃ§Ãµes faltando" });
+    return res.status(400).send({ error: "Informações faltando" });
   }
 
   const servico = await getServico(idServico);
@@ -391,18 +391,18 @@ const addServico = async (req, res) => {
   if (servico == null || reserva == null) {
     return res
       .status(404)
-      .send({ error: "Um ou mais itens nÃ£o foram encontrados." });
+      .send({ error: "Um ou mais itens não foram encontrados." });
   }
 
   if (
     req.auth?.userType === "hospede" &&
     !reservationBelongsToHospede(reserva, req.auth.userId)
   ) {
-    return res.status(403).send({ error: "Reserva nÃ£o pertence ao hospede autenticado" });
+    return res.status(403).send({ error: "Reserva não pertence ao hospede autenticado" });
   }
 
   const cargoQuery =
-    servico.tipo === "ServiÃ§o de quarto"
+    servico.tipo === "Serviço de quarto"
       ? { nome: "limpeza" }
       : { nome: "cozinha" };
   const cargos = await db.Cargo.find(cargoQuery);
@@ -410,7 +410,7 @@ const addServico = async (req, res) => {
   const assignedFuncionario = randomItem(funcionarios);
 
   if (assignedFuncionario == null) {
-    return res.status(409).send({ error: "Nenhum funcionÃ¡rio disponÃ­vel" });
+    return res.status(409).send({ error: "Nenhum funcionário disponível" });
   }
 
   return res
@@ -427,18 +427,18 @@ const resolveReservationInput = async (payload) => {
     !isValidDateValue(payload.checkOut) ||
     !isValidObjectId(payload.quarto)
   ) {
-    return { error: "InformaÃ§Ãµes faltando, cheque os dados novamente" };
+    return { error: "Informações faltando, cheque os dados novamente" };
   }
 
   const checkIn = new Date(payload.checkIn);
   const checkOut = new Date(payload.checkOut);
   if (checkIn >= checkOut) {
-    return { error: "PerÃ­odo da reserva invÃ¡lido" };
+    return { error: "Período da reserva inválido" };
   }
 
   const quarto = await db.Quarto.findById(payload.quarto);
   if (quarto == null) {
-    return { error: "Quarto nÃ£o encontrado", status: 404 };
+    return { error: "Quarto não encontrado", status: 404 };
   }
 
   return { checkIn, checkOut, quarto };
@@ -477,17 +477,17 @@ const checkReserva = async (req, res) => {
     return res.status(200).send(reserva);
   }
 
-  return res.status(406).send({ error: "Reserva invÃ¡lida" });
+  return res.status(406).send({ error: "Reserva inválida" });
 };
 
 const checkHospede = async (req, res) => {
   if (!isNonEmptyString(req.body.cpf)) {
-    return res.status(400).send({ error: "CPF invÃ¡lido" });
+    return res.status(400).send({ error: "CPF inválido" });
   }
 
   const hospede = await db.Hospede.findOne({ cpf: req.body.cpf }, "nome");
   if (hospede == null) {
-    return res.status(404).send({ error: "Pessoa nÃ£o encontrada" });
+    return res.status(404).send({ error: "Pessoa não encontrada" });
   }
 
   return res.status(200).send(hospede);
@@ -500,7 +500,7 @@ const addReserva = async (req, res) => {
   ) {
     return res
       .status(400)
-      .send({ error: "InformaÃ§Ãµes faltando, cheque os dados novamente" });
+      .send({ error: "Informações faltando, cheque os dados novamente" });
   }
 
   const reserva = await resolveReservationInput(req.body);
@@ -510,7 +510,7 @@ const addReserva = async (req, res) => {
 
   const occupies = await findReservationConflict(reserva);
   if (occupies != null) {
-    return res.status(406).send({ error: "Reserva invÃ¡lida" });
+    return res.status(406).send({ error: "Reserva inválida" });
   }
 
   const createdReserva = await createReserva(reserva);
@@ -561,7 +561,7 @@ const report = async (req, res) => {
   const text = req.body.text;
 
   if (!isValidObjectId(id) || !isNonEmptyString(text)) {
-    return res.status(400).send({ error: "InformaÃ§Ãµes faltando" });
+    return res.status(400).send({ error: "Informações faltando" });
   }
 
   if (String(req.auth?.userId) !== String(id)) {
@@ -572,13 +572,13 @@ const report = async (req, res) => {
   if (hospede == null) {
     return res
       .status(404)
-      .send({ error: "Pessoa nÃ£o encontrada, confira as credenciais" });
+      .send({ error: "Pessoa não encontrada, confira as credenciais" });
   }
 
   const relato = await db.Relato.create({ texto: text, hospede });
   await db.Hospede.findByIdAndUpdate(id, { $push: { relatos: relato } });
 
-  const cargos = await db.Cargo.find({ nome: "seguranÃ§a" });
+  const cargos = await db.Cargo.find({ nome: "segurança" });
   const funcs = await db.Funcionario.find({ cargo: cargos }, "conexoes");
   const connections = funcs.reduce((acc, cur) => acc.concat(cur.conexoes), []);
   connections.forEach((connectionId) =>
@@ -593,12 +593,12 @@ const updateReserva = async (req, res) => {
   let update = req.body.update;
 
   if (!isValidObjectId(id) || !isNonEmptyString(update)) {
-    return res.status(400).send({ error: "InformaÃ§Ãµes faltando" });
+    return res.status(400).send({ error: "Informações faltando" });
   }
 
   update = update.toUpperCase();
   if (!["ATIVA", "FINALIZADA", "CANCELADA"].includes(update)) {
-    return res.status(400).send({ error: "Update invÃ¡lido" });
+    return res.status(400).send({ error: "Update inválido" });
   }
 
   try {

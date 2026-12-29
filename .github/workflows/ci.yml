@@ -11,6 +11,16 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
@@ -20,3 +30,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm run lint
+      - run: npm test
+        env:
+          TEST_MONGODB_URI: mongodb://127.0.0.1:27017/hoptimum_test
+      - run: npm run smoke:startup
