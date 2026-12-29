@@ -186,7 +186,7 @@ const statusServico = async (req, res) => {
   const rs = await db.ReservaServico.findByIdAndUpdate(
     id,
     { status },
-    { new: true }
+    { returnDocument: "after" }
   );
   if (rs == null) {
     return res.status(404).send({ error: "Serviço não encontrado" });
@@ -605,7 +605,7 @@ const updateReserva = async (req, res) => {
     const reserva = await db.Reserva.findByIdAndUpdate(
       id,
       { status: update },
-      { new: true }
+      { returnDocument: "after" }
     );
     return res.status(200).send(reserva);
   } catch (error) {

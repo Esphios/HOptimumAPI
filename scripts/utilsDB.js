@@ -345,13 +345,10 @@ const pullCartaoChaveFromFunc = function (funcId, cartao) {
   );
 };
 
-const dropCollection = function (collection) {
-  return new Promise((resolve) => {
-    mongoose.connection.collections[collection].drop({}, () => {
-      console.log(`Dropped collection ${collection} successfully!`);
-      resolve(collection);
-    });
-  });
+const dropCollection = async function (collection) {
+  await mongoose.connection.collections[collection].drop();
+  console.log(`Dropped collection ${collection} successfully!`);
+  return collection;
 };
 
 const resetHospedeConnections = async function (hospede) {
