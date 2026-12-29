@@ -41,10 +41,11 @@ HTTP.
 ```bash
 npm install
 npm start
+npm run dev
 npm test
 ```
 
-`npm test` atualmente sobe `nodemon server.js`; os testes automatizados rodam com `npm run test:unit`.
+`npm run dev` sobe `nodemon server.js`. `npm test` roda os testes automatizados; os de integração exigem `TEST_MONGODB_URI` e apagam o banco indicado.
 
 ## Convenções e Limites
 
