@@ -33,8 +33,8 @@ Node.js, Express, MongoDB, Mongoose, WebSocket (`ws`), ESLint
 
 Requirements:
 
-- A current Node.js LTS release
-- A reachable MongoDB instance
+- Node.js 20.19 or newer
+- A reachable MongoDB 4.4 or newer instance
 
 ```bash
 git clone https://github.com/Esphios/HOptimumAPI.git

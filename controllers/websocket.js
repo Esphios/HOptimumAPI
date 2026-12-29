@@ -1,4 +1,4 @@
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID } = require("node:crypto");
 const { getPeople } = require("../scripts/utilsDB.js");
 const db = require("../models");
 const { isAllowedWsOrigin } = require("../scripts/security");
@@ -36,7 +36,7 @@ const handleConnection = (ws, request) => {
     return;
   }
 
-  ws.id = uuidv4();
+  ws.id = randomUUID();
   ws.auth = null;
   ws.send(JSON.stringify({ loginId: ws.id }));
   console.log("connection: ", ws.id);

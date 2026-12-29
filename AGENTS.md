@@ -12,7 +12,7 @@ HTTP.
 | --- | --- | --- | --- |
 | Runtime | Node.js CommonJS | `server.js`, `package.json` | Aplicação principal |
 | API | Express 4 | `server.js`, `routes/api.js` | Rotas HTTP |
-| Banco | MongoDB + Mongoose 6 | `package.json`, `server.js`, `models/` | Persistência |
+| Banco | MongoDB + Mongoose 9 | `package.json`, `server.js`, `models/` | Persistência |
 | Tempo real | `ws` | `server.js`, `controllers/websocket.js` | WebSocket |
 | Configuração | `dotenv` | `server.js`, `.env.example` | Variáveis de ambiente |
 | Desenvolvimento | `nodemon` | `package.json` | Reinício automático local |
